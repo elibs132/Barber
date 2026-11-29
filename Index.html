@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería Navaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F7;--ink:#12203A;--mute:#5B6577;--card:#fff;--line:#D5DBE3;--red:#C4122F;--blue:#1F4E9C;--on-red:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1626;--ink:#EEF1F6;--mute:#9AA6BD;--card:#18223A;--line:#2B3856;--red:#FF5068;--blue:#6C9BFF;--on-red:#10131c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1626;--ink:#EEF1F6;--mute:#9AA6BD;--card:#18223A;--line:#2B3856;--red:#FF5068;--blue:#6C9BFF;--on-red:#10131c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--red)}
+.pole{height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);background-size:79px 100%;animation:spin 3s linear infinite}
+@keyframes spin{to{background-position:79px 0}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}html{scroll-behavior:auto}}
+.hero{padding:56px 0 48px}
+.hero h1{font-weight:800;font-size:clamp(40px,8vw,84px);letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:46ch;color:var(--mute);font-size:19px;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--red);color:var(--on-red);border:0;border-radius:6px;padding:14px 22px;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.slot:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:56ch}
+.menu{list-style:none;margin:0;padding:0;max-width:560px}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.menu li span.d{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.menu b{font-weight:600}.menu em{font-style:normal;color:var(--mute);font-size:15px}
+.menu .p{font:800 20px "Bricolage Grotesque",sans-serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav a{margin-left:12px}.btn.alt{margin:10px 0 0}}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:400 17px Figtree,sans-serif}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:9px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.msg{margin-top:14px;font-weight:600}.msg.err{color:var(--red)}
+.ticket{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;position:relative}
+.ticket h3{font-size:26px;margin-bottom:4px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;color:var(--mute);text-align:center;line-height:1}
+.st.on{border:2px solid var(--ink);color:#fff;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#fff 6px 12px,var(--blue) 12px 18px,#fff 18px 24px);text-shadow:0 0 3px #000,0 0 3px #000}
+.st.free{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:8px}.row input{flex:1}
+.rem{background:var(--card);border-left:6px solid var(--blue);padding:16px 18px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.rem.due{border-color:var(--red)}
+.rem strong{font:800 22px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:4px}
+.appt{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px}
+.link{background:none;border:0;color:var(--red);font:600 15px Figtree,sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
+.small{color:var(--mute);font-size:14px;margin-top:10px}
+footer{padding:32px 0 48px;color:var(--mute);border-top:1px solid var(--line);font-size:15px}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<div class="wrap">
+<header><div class="logo">Barbería Navaja</div>
+<nav><a href="#agenda">Agenda</a><a href="#fidelidad">Mi tarjeta</a><a href="#servicios">Precios</a></nav></header>
+
+<div class="hero">
+<h1>Corte limpio cada dos semanas.</h1>
+<p>Agenda tu cita en un minuto, junta sellos en tu tarjeta y te recordamos cuándo toca volver. El décimo corte va por la casa.</p>
+<a class="btn" href="#agenda">Agendar cita</a><a class="btn alt" href="#fidelidad">Ver mi tarjeta</a>
+</div>
+
+<section id="servicios">
+<h2>Servicios y precios</h2>
+<p class="sub">Precios en pesos mexicanos. Todos incluyen lavado y peinado.</p>
+<ul class="menu" id="menu"></ul>
+</section>
+
+<section id="agenda">
+<div class="grid">
+<div>
+<h2>Agenda tu cita</h2>
+<p class="sub">Lunes a sábado, de 10:00 a 19:00. Domingo cerrado.</p>
+<label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name">
+<label for="serv">Servicio</label><select id="serv"></select>
+<label for="fecha">Día</label><input id="fecha" type="date">
+<label id="lh">Hora</label><div class="slots" id="slots" role="group" aria-labelledby="lh"></div>
+<p style="margin-top:20px"><button class="btn" id="reservar" type="button">Reservar cita</button></p>
+<div class="msg" id="bmsg" role="status"></div>
+</div>
+<div>
+<h2>Tus citas</h2>
+<p class="sub">Aquí aparecen las citas que reserves desde este dispositivo.</p>
+<div id="appts"></div>
+</div>
+</div>
+</section>
+
+<section id="fidelidad">
+<div class="grid">
+<div>
+<h2>Tarjeta de fidelidad</h2>
+<p class="sub">Un sello por cada corte. Con 10 sellos, tu siguiente corte es gratis.</p>
+<div class="ticket">
+<h3>Tarjeta Navaja</h3>
+<div id="cardsub" class="small" style="margin:0"></div>
+<div class="stamps" id="stamps"></div>
+<label for="pin">Solo el barbero: PIN para sellar</label>
+<div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><button class="btn" id="seal" type="button">Sellar corte</button></div>
+<div class="msg" id="smsg" role="status"></div>
+</div>
+</div>
+<div>
+<h2>Recordatorio</h2>
+<p class="sub">Cada 2 semanas te toca retoque. Mira cuánto falta.</p>
+<div class="rem" id="rem"><strong id="remh"></strong><span id="remtxt"></span></div>
+<label for="ultimo">Mi último corte fue el</label><input id="ultimo" type="date">
+<p style="margin-top:16px"><a class="btn alt" id="cal" href="#" target="_blank" rel="noopener" hidden style="margin-left:0">Recordarme cada 2 semanas en mi calendario</a></p>
+<p class="small">El aviso aparece cada vez que abres esta página. Para recibirlo en tu teléfono, agrega el recordatorio a tu calendario.</p>
+</div>
+</div>
+</section>
+
+<footer>Barbería Navaja, Av. Principal 123, Cuautitlán Izcalli. WhatsApp 55 0000 0000.</footer>
+</div>
+
+<script>
+const SERV=[["Corte clásico","30 min",150],["Corte y barba","45 min",220],["Barba y toalla caliente","30 min",120],["Corte infantil","25 min",110],["Delineado","15 min",70]];
+const SLOTS=["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+const KEY="barberia-v1",PIN="1234",WA="5215500000000",NEED=10;
+const $=s=>document.querySelector(s);
+let S={stamps:0,last:null,name:"",appts:[]},pick=null;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nice=s=>new Date(s+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
+const today=iso(new Date());
+
+$("#menu").innerHTML=SERV.map(s=>`<li><b>${s[0]}</b> <em>${s[1]}</em><span class="d"></span><span class="p">$${s[2]}</span></li>`).join("");
+$("#serv").innerHTML=SERV.map(s=>`<option>${s[0]}</option>`).join("");
+$("#nombre").value=S.name||"";
+$("#fecha").min=today;$("#ultimo").max=today;$("#ultimo").value=S.last||"";
+
+function renderSlots(){
+  const d=$("#fecha").value,box=$("#slots");pick=null;
+  if(!d){box.innerHTML='<span class="small" style="margin:0">Elige primero un día.</span>';return}
+  if(new Date(d+"T12:00").getDay()===0){box.innerHTML='<span class="small" style="margin:0">Los domingos estamos cerrados. Elige otro día.</span>';return}
+  const taken=S.appts.filter(a=>a.date===d).map(a=>a.time);
+  const now=new Date(),hr=now.getHours();
+  box.innerHTML=SLOTS.map(t=>{const past=d===today&&parseInt(t)<=hr;return `<button type="button" class="slot" aria-pressed="false" data-t="${t}" ${taken.includes(t)||past?"disabled":""}>${t}</button>`}).join("");
+}
+$("#slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;
+  document.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");pick=b.dataset.t});
+$("#fecha").addEventListener("change",renderSlots);
+
+function renderAppts(){
+  const up=S.appts.filter(a=>a.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $("#appts").innerHTML=up.length?up.map(a=>`<div class="appt"><div><b>${nice(a.date)}, ${a.time}</b><br><span class="small" style="margin:0">${a.service}</span></div><button class="link" data-id="${a.id}" type="button">Cancelar</button></div>`).join(""):'<p class="small" style="margin:0">Todavía no tienes citas. Reserva la primera en el formulario.</p>';
+}
+$("#appts").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;
+  S.appts=S.appts.filter(a=>String(a.id)!==b.dataset.id);save();renderAppts();renderSlots()});
+
+$("#reservar").addEventListener("click",()=>{
+  const m=$("#bmsg"),name=$("#nombre").value.trim(),d=$("#fecha").value;m.className="msg";
+  if(!name||!d||!pick){m.className="msg err";m.textContent="Falta tu nombre, el día o la hora.";return}
+  const a={id:Date.now(),name,service:$("#serv").value,date:d,time:pick};
+  S.name=name;S.appts.push(a);save();renderAppts();renderSlots();
+  const txt=encodeURIComponent(`Hola, soy ${name}. Reservé ${a.service} el ${nice(d)} a las ${a.time}. ¿Me confirman?`);
+  m.innerHTML=`Cita reservada para el ${nice(d)} a las ${a.time}. <a href="https://wa.me/${WA}?text=${txt}" target="_blank" rel="noopener" style="color:var(--red)">Confirmar por WhatsApp</a>`;
+});
+
+function renderCard(){
+  $("#stamps").innerHTML=Array.from({length:NEED},(_,i)=>{const on=i<S.stamps,last=i===NEED-1;
+    return `<div class="st ${on?"on":""} ${last&&!on?"free":""}">${on?"":(last?"Gratis":i+1)}</div>`}).join("");
+  $("#cardsub").textContent=S.stamps>=NEED?"Tu próximo corte es gratis.":`Llevas ${S.stamps} de ${NEED} sellos. Te faltan ${NEED-S.stamps}.`;
+  $("#seal").textContent=S.stamps>=NEED?"Canjear corte gratis":"Sellar corte";
+}
+$("#seal").addEventListener("click",()=>{
+  const m=$("#smsg"),p=$("#pin");m.className="msg";
+  if(p.value!==PIN){m.className="msg err";m.textContent="PIN incorrecto. Pídelo en la barbería.";return}
+  if(S.stamps>=NEED){S.stamps-=NEED;m.textContent="Corte gratis canjeado. La tarjeta vuelve a empezar."}
+  else{S.stamps++;S.last=today;$("#ultimo").value=today;m.textContent="Sello agregado. Tu recordatorio se reinició para dentro de 2 semanas."}
+  p.value="";save();renderCard();renderRem();
+});
+
+function renderRem(){
+  const el=$("#rem"),h=$("#remh"),t=$("#remtxt"),cal=$("#cal");
+  if(!S.last){el.className="rem";h.textContent="Recordatorio apagado";t.textContent="Escribe la fecha de tu último corte y calculamos cuándo toca el siguiente.";cal.hidden=true;return}
+  const last=new Date(S.last+"T12:00"),days=Math.floor((Date.now()-last)/864e5),left=14-days;
+  const due=new Date(last.getTime()+14*864e5);
+  if(left<=0){el.className="rem due";h.textContent="Ya toca corte";t.textContent=`Han pasado ${days} días desde tu último corte. Agenda tu cita hoy.`}
+  else{el.className="rem";h.textContent=left===1?"Falta 1 día":`Faltan ${left} días`;t.textContent=`Tu próximo corte recomendado es el ${nice(iso(due))}.`}
+  const start=new Date(Math.max(due.getTime(),Date.now()+864e5)),ymd=iso(start).replace(/-/g,"");
+  cal.href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Corte de pelo en Barbería Navaja")}&dates=${ymd}T100000/${ymd}T103000&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY;INTERVAL=2")}`;
+  cal.hidden=false;
+}
+$("#ultimo").addEventListener("change",e=>{S.last=e.target.value||null;save();renderRem()});
+
+renderSlots();renderAppts();renderCard();renderRem();
+</script>
+</body>
+</html>
